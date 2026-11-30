@@ -89,7 +89,7 @@ export default function Home() {
             <a href="#how-it-works">How It Works</a>
             <a href="#reviews">Reviews</a>
           </nav>
-          <a className="header-cta" href="#lead-form">Book Free Demo</a>
+          <a className="header-cta" href="#lead-form">Book <span className="free-cta-word">FREE</span> Demo</a>
         </div>
       </header>
 
@@ -98,18 +98,28 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow"><span>●</span> Live Classes for Classes 8–12</div>
             <h1>Exams Aa Rahe Hain — <span>Is Your Child Ready?</span></h1>
-            <p>Class 8th se 12th tak ke students ke liye <strong>FREE Demo Class</strong> — Expert teachers, live interactive classes, aur personal attention. Abhi book karo!</p>
-            <a className="primary-cta" href="#lead-form">Book FREE Demo Class Now <ArrowRight size={20} /></a>
-            <div className="urgency"><strong>🔥 Limited Seats Available</strong> — <span>Book Today!</span></div>
+            <p>Class 8th se 12th tak ke students ke liye <strong className="free-highlight">FREE Demo Class</strong> — Expert teachers, live interactive classes, aur personal attention. Abhi book karo!</p>
+            <a className="primary-cta" href="#lead-form">Book <span className="free-cta-word">FREE</span> Demo Class Now <ArrowRight size={20} /></a>
+            <div className="urgency"><strong>🔥 Limited Seats Available</strong><span>— Book Today!</span></div>
+            <div className="hero-study-image">
+              <Image
+                src="/online-learning-study-space.png"
+                alt="Student attending a live online lesson from home"
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 540px"
+              />
+            </div>
           </div>
 
           <div className="lead-card" id="lead-form">
-            <h2>Book Your FREE Demo Class Today</h2>
-            <p className="lead-subtitle">🎯 Limited Seats Available — Abhi Register Karo!</p>
+            <div className="form-free-tag" aria-hidden="true"><span>FREE</span></div>
+            <h2>Book Your <span className="lead-title-free">FREE</span> Demo Class Today</h2>
+            <p className="lead-subtitle"><strong>🎯 Limited Seats Available</strong><span>— Abhi Register Karo!</span></p>
             {submitted ? (
               <div className="success-message" role="status">
                 <CheckCircle size={42} />
-                <p>🎉 Done! Humari team 24 hours mein aapko call karegi FREE Demo Class confirm karne ke liye. Thank you for choosing Hub of Mentors!</p>
+                <p>🎉 Done! Humari team 24 hours mein aapko call karegi <strong className="free-highlight">FREE Demo Class</strong> confirm karne ke liye. Thank you for choosing Hub of Mentors!</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -128,10 +138,10 @@ export default function Home() {
                   {["Maths", "Science", "English", "Social Science", "All Subjects", "Crash Course"].map((course) => <option key={course}>{course}</option>)}
                 </select>
                 {error && <p className="form-error">{error}</p>}
-                <button type="submit" disabled={submitting}>{submitting ? "Submitting..." : "Book My FREE Demo Class 🎯"}</button>
+                <button type="submit" disabled={submitting}>{submitting ? "Submitting..." : <>Book My <span className="free-cta-word">FREE</span> Demo Class 🎯</>}</button>
               </form>
             )}
-            <div className="trust-line">✅ No payment required · ✅ 100% Free · ✅ Expert Teacher</div>
+            <div className="trust-line">✅ No payment required · ✅ 100% <strong>FREE</strong> · ✅ Expert Teacher</div>
           </div>
         </div>
       </section>
@@ -168,7 +178,10 @@ export default function Home() {
 
       <section className="section steps-section" id="how-it-works">
         <div className="container">
-          <div className="section-heading"><h2>Shuru Karna Hai <span>Bahut Easy!</span></h2></div>
+          <div className="section-heading">
+            <span className="section-kicker">YOUR JOURNEY STARTS HERE</span>
+            <h2>Shuru Karna Hai <span>Bahut Easy!</span></h2>
+          </div>
           <div className="steps-grid">
             {steps.map(([number, title, description], index) => (
               <article className="step-card" key={number}>
@@ -227,7 +240,7 @@ export default function Home() {
 
       <div className="mobile-bar">
         <a href="tel:+919266201211"><Phone size={18} /> Call Now</a>
-        <a href="#lead-form">Book Free Demo <ArrowRight size={18} /></a>
+        <a href="#lead-form">Book FREE Demo <ArrowRight size={18} /></a>
       </div>
     </main>
   );
