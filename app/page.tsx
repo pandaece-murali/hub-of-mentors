@@ -1,69 +1,234 @@
+"use client";
+
+import { FormEvent, useState } from "react";
 import Image from "next/image";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle,
+  GraduationCap,
+  Mail,
+  MessageCircle,
+  MessageCircleQuestion,
+  Phone,
+  Star,
+  Users,
+  Video,
+} from "lucide-react";
+
+const painPoints = [
+  ["Concepts Not Clear?", "Bacche class mein samajh nahi pa rahe? Basics weak hone se aage ka sab mushkil lagta hai."],
+  ["Syllabus Feels Overwhelming?", "Itna bada syllabus, itna kam time — parents aur students dono ke liye tension ka reason."],
+  ["Exam Anxiety Taking Over?", "Exam ke naam se ghabra jaate hain? Confidence ki kami results pe directly asar karti hai."],
+];
+
+const benefits = [
+  [GraduationCap, "Experienced Teachers", "Handpicked teachers with 5+ years experience jo har concept ko easy bana dein."],
+  [Video, "Live Interactive Classes", "Real-time live classes — no recorded videos. Students can ask questions anytime."],
+  [BookOpen, "Study Materials Included", "Notes, worksheets aur practice papers — sab kuch included, kuch alag se khareedna nahi padega."],
+  [Users, "Personal Attention (1:1 & Group)", "Small batch sizes ensure har student ko individual attention mile — koi bhi peeche na rahe."],
+  [MessageCircleQuestion, "Daily Doubt-Solving Sessions", "Roz dedicated doubt sessions — class ke baad bhi koi doubt ho toh turant solve hoga."],
+] as const;
+
+const steps = [
+  ["01", "Book Free Demo", "Neeche form fill karo — sirf 30 seconds lagenge."],
+  ["02", "Attend Live Class", "Humari team call karegi aur ek FREE live demo class schedule karegi."],
+  ["03", "Start Your Journey", "Pasand aaye toh apna plan choose karo — no pressure, no commitment."],
+];
+
+const testimonials = [
+  ["Priya Sharma", "Mother of Class 10 Student, Delhi", "Meri beti pehle Maths se bohot darti thi. Hub of Mentors ke teachers ne usse itna personal attention diya ki ab woh confidently sawal solve karti hai. Best decision for my child!"],
+  ["Rahul Verma", "Class 12 Student, Noida", "Physics ke concepts mujhe bilkul samajh nahi aate the. Yahan ke sir ne ek ek cheez itni achi tarah se explain ki — ab mera confidence level bilkul alag hai. Thank you HoM!"],
+  ["Sunita Gupta", "Parent, Gurgaon", "Doubt solving sessions sabse achi cheez hai — mere bete ko koi bhi doubt ho, same day clear ho jaata hai. School mein bhi uski performance improve hui hai."],
+  ["Anjali Singh", "Class 9 Student, Delhi", "Live classes bahut interactive hain — aisa lagta hi nahi ki online padh rahe hain. Teachers bahut friendly hain aur har cheez ache se samjhate hain."],
+];
 
 export default function Home() {
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setError("");
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("Could not submit");
+      setSubmitted(true);
+      form.reset();
+    } catch {
+      setError("Submission failed. Please try again or WhatsApp us.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#" aria-label="Hub of Mentors home">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/hub-of-mentors-logo.jpeg"
+              alt="Hub of Mentors"
+              width={240}
+              height={65}
+              priority
             />
-            Deploy Now
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav aria-label="Main navigation">
+            <a href="#benefits">Why Us</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#reviews">Reviews</a>
+          </nav>
+          <a className="header-cta" href="#lead-form">Book Free Demo</a>
         </div>
-      </main>
-    </div>
+      </header>
+
+      <section className="hero">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <div className="eyebrow"><span>●</span> Live Classes for Classes 8–12</div>
+            <h1>Exams Aa Rahe Hain — <span>Is Your Child Ready?</span></h1>
+            <p>Class 8th se 12th tak ke students ke liye <strong>FREE Demo Class</strong> — Expert teachers, live interactive classes, aur personal attention. Abhi book karo!</p>
+            <a className="primary-cta" href="#lead-form">Book FREE Demo Class Now <ArrowRight size={20} /></a>
+            <div className="urgency"><strong>🔥 Limited Seats Available</strong> — <span>Book Today!</span></div>
+          </div>
+
+          <div className="lead-card" id="lead-form">
+            <h2>Book Your FREE Demo Class Today</h2>
+            <p className="lead-subtitle">🎯 Limited Seats Available — Abhi Register Karo!</p>
+            {submitted ? (
+              <div className="success-message" role="status">
+                <CheckCircle size={42} />
+                <p>🎉 Done! Humari team 24 hours mein aapko call karegi FREE Demo Class confirm karne ke liye. Thank you for choosing Hub of Mentors!</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <input name="studentName" type="text" placeholder="Student ka naam" required />
+                <input name="parentName" type="text" placeholder="Parent ka naam" required />
+                <input name="mobile" type="tel" inputMode="tel" placeholder="WhatsApp number" pattern="[0-9 +()-]{10,15}" required />
+                <div className="form-row">
+                  <select name="grade" defaultValue="" required>
+                    <option value="" disabled>Class / Grade</option>
+                    {[8, 9, 10, 11, 12].map((grade) => <option key={grade} value={`${grade}th`}>{grade}th</option>)}
+                  </select>
+                  <input name="city" type="text" placeholder="Aapka city" required />
+                </div>
+                <select name="course" defaultValue="" required>
+                  <option value="" disabled>Interested Course</option>
+                  {["Maths", "Science", "English", "Social Science", "All Subjects", "Crash Course"].map((course) => <option key={course}>{course}</option>)}
+                </select>
+                {error && <p className="form-error">{error}</p>}
+                <button type="submit" disabled={submitting}>{submitting ? "Submitting..." : "Book My FREE Demo Class 🎯"}</button>
+              </form>
+            )}
+            <div className="trust-line">✅ No payment required · ✅ 100% Free · ✅ Expert Teacher</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pain-section">
+        <div className="container pain-grid">
+          {painPoints.map(([title, description]) => (
+            <article className="pain-card" key={title}>
+              <div className="pain-icon">?</div>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="benefits">
+        <div className="container">
+          <div className="section-heading">
+            <span className="section-kicker">THE HUB ADVANTAGE</span>
+            <h2>Why <span>Hub of Mentors?</span></h2>
+            <p>Hum sirf padhate nahi — samjhate hain. Yahan har student ko milta hai personal attention aur expert guidance.</p>
+          </div>
+          <div className="benefits-grid">
+            {benefits.map(([Icon, title, description]) => (
+              <article className="benefit-card" key={title}>
+                <div className="benefit-icon"><Icon size={27} /></div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section steps-section" id="how-it-works">
+        <div className="container">
+          <div className="section-heading"><h2>Shuru Karna Hai <span>Bahut Easy!</span></h2></div>
+          <div className="steps-grid">
+            {steps.map(([number, title, description], index) => (
+              <article className="step-card" key={number}>
+                <div className="step-number">{number}</div>
+                <h3>{title}</h3><p>{description}</p>
+                {index < steps.length - 1 && <ArrowRight className="step-arrow" size={28} />}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="stats-strip">
+        <div className="container stats-grid">
+          {[["1000+", "Students Tutored"], ["Expert", "Tutors"], ["8th–12th", "Classes"], ["100%", "Live Classes"]].map(([value, label]) => (
+            <div key={label}><strong>{value}</strong><span>{label}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section testimonials-section" id="reviews">
+        <div className="container">
+          <div className="section-heading">
+            <span className="section-kicker">STUDENT STORIES</span>
+            <h2>Parents & Students <span>Love Hub of Mentors</span></h2>
+          </div>
+          <div className="testimonials-marquee">
+            <div className="testimonials-track">
+              {[...testimonials, ...testimonials].map(([name, role, quote], index) => (
+                <article className="testimonial-card" key={`${name}-${index}`} aria-hidden={index >= testimonials.length}>
+                  <div className="stars">{[1, 2, 3, 4, 5].map((star) => <Star key={star} size={17} fill="currentColor" />)}</div>
+                  <blockquote>“{quote}”</blockquote>
+                  <div className="testimonial-author"><div className="avatar">{name.split(" ").map((word) => word[0]).join("")}</div><div><strong>{name}</strong><span>{role}</span></div></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div className="container footer-inner">
+          <strong className="footer-logo">Hub of Mentors</strong>
+          <div className="footer-contact">
+            <a href="tel:+919266201211"><Phone size={16} /> +91-9266201211</a>
+            <a href="mailto:info@hubofmentors.com"><Mail size={16} /> info@hubofmentors.com</a>
+          </div>
+          <p>© 2024 Hub of Mentors. All rights reserved.</p>
+        </div>
+      </footer>
+
+      <a className="whatsapp-float" href="https://wa.me/919266201211" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <MessageCircle size={27} fill="currentColor" />
+        <span>Chat on WhatsApp</span>
+      </a>
+
+      <div className="mobile-bar">
+        <a href="tel:+919266201211"><Phone size={18} /> Call Now</a>
+        <a href="#lead-form">Book Free Demo <ArrowRight size={18} /></a>
+      </div>
+    </main>
   );
 }
