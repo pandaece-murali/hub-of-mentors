@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { google } from "googleapis";
 
 type Lead = {
@@ -32,19 +30,6 @@ export async function POST(request: Request) {
     if (!lead.studentName || !lead.parentName || !lead.mobile || !lead.grade || !lead.city || !lead.course) {
       return NextResponse.json({ error: "All fields are required" }, { status: 400 });
     }
-
-    const dataDirectory = path.join(process.cwd(), "data");
-    const dataFile = path.join(dataDirectory, "leads.json");
-    await mkdir(dataDirectory, { recursive: true });
-
-    let leads: Lead[] = [];
-    try {
-      leads = JSON.parse(await readFile(dataFile, "utf8")) as Lead[];
-    } catch {
-      leads = [];
-    }
-
-    await writeFile(dataFile, JSON.stringify([...leads, lead], null, 2), "utf8");
 
     const spreadsheetId =
       process.env.GOOGLE_SHEET_ID ?? process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
@@ -85,9 +70,13 @@ export async function POST(request: Request) {
           ]],
         },
       });
-    } catch {
+    } catch (error) {
+      console.error(
+        "Google Sheets lead append failed:",
+        error instanceof Error ? error.message : "Unknown error",
+      );
       return NextResponse.json(
-        { error: "Lead saved locally, but Google Sheets delivery failed" },
+        { error: "Google Sheets delivery failed" },
         { status: 502 },
       );
     }

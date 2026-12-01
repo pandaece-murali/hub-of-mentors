@@ -32,6 +32,8 @@ The lead form appends rows to the `Sheet1` tab using the Google Sheets API and a
    - `GOOGLE_SERVICE_ACCOUNT_EMAIL`: the service account email.
    - `GOOGLE_PRIVATE_KEY` or `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`: the private key from the service account JSON key. Preserve its newlines, or encode them as `\n`.
 
+   In Vercel, add each value separately under **Project Settings → Environment Variables**. Use only the spreadsheet ID (not the full URL), the service account's `client_email`, and the complete private key without surrounding JSON quotes. Select the environments where the app is deployed, save, then redeploy so the new values are available.
+
 Never commit the service-account private key. The app writes a timestamp, student name, parent name, mobile, grade, city, and course to columns A–G.
 
 ## Learn More
