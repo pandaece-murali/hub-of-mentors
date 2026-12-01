@@ -8,9 +8,7 @@ import {
   CheckCircle,
   GraduationCap,
   Mail,
-  MessageCircle,
   MessageCircleQuestion,
-  Phone,
   Star,
   Users,
   Video,
@@ -36,11 +34,21 @@ const steps = [
   ["03", "Start Your Journey", "Pasand aaye toh apna plan choose karo — no pressure, no commitment."],
 ];
 
+const stats = [
+  [Users, "1000+", "Students Tutored"],
+  [GraduationCap, "Expert", "Tutors"],
+  [BookOpen, "8th–12th", "Classes"],
+  [Video, "100%", "Live Classes"],
+] as const;
+
 const testimonials = [
   ["Priya Sharma", "Mother of Class 10 Student, Delhi", "Meri beti pehle Maths se bohot darti thi. Hub of Mentors ke teachers ne usse itna personal attention diya ki ab woh confidently sawal solve karti hai. Best decision for my child!"],
   ["Rahul Verma", "Class 12 Student, Noida", "Physics ke concepts mujhe bilkul samajh nahi aate the. Yahan ke sir ne ek ek cheez itni achi tarah se explain ki — ab mera confidence level bilkul alag hai. Thank you HoM!"],
   ["Sunita Gupta", "Parent, Gurgaon", "Doubt solving sessions sabse achi cheez hai — mere bete ko koi bhi doubt ho, same day clear ho jaata hai. School mein bhi uski performance improve hui hai."],
   ["Anjali Singh", "Class 9 Student, Delhi", "Live classes bahut interactive hain — aisa lagta hi nahi ki online padh rahe hain. Teachers bahut friendly hain aur har cheez ache se samjhate hain."],
+  ["Manaswi Bhadauria", "Class 12th Student", "Thanks to hubofmentors.com, I found the perfect mentor for my NEET exam preparations. Their great guidance and support helped me ace my exams!"],
+  ["Yash Singh", "B.Tech 2nd Sem", "HubofMentors.com transformed my learning experience! Personalized tutors, flexible schedule, and comprehensive resources helped me excel in my engineering studies. Highly recommended!"],
+  ["Aadvik Gaur", "Class 10th Student", "I can't thank hubofmentor.com enough for their incredible resources and dedicated mentors. They helped me overcome my academic challenges and boosted my confidence."],
 ];
 
 export default function Home() {
@@ -73,6 +81,24 @@ export default function Home() {
 
   return (
     <main>
+      <div
+        className="announcement-bar"
+        role="region"
+        aria-label="Free demo classes for classes 8 to 12. Limited seats available. Book today."
+      >
+        <div className="announcement-track" aria-hidden="true">
+          <div className="announcement-group">
+            <span><strong>FREE DEMO CLASS</strong> for <strong>CLASSES 8–12</strong></span>
+            <span><strong>LIMITED SEATS AVAILABLE</strong></span>
+            <span><strong>BOOK YOUR DEMO TODAY</strong></span>
+          </div>
+          <div className="announcement-group">
+            <span><strong>FREE DEMO CLASS</strong> for <strong>CLASSES 8–12</strong></span>
+            <span><strong>LIMITED SEATS AVAILABLE</strong></span>
+            <span><strong>BOOK YOUR DEMO TODAY</strong></span>
+          </div>
+        </div>
+      </div>
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#" aria-label="Hub of Mentors home">
@@ -196,8 +222,12 @@ export default function Home() {
 
       <section className="stats-strip">
         <div className="container stats-grid">
-          {[["1000+", "Students Tutored"], ["Expert", "Tutors"], ["8th–12th", "Classes"], ["100%", "Live Classes"]].map(([value, label]) => (
-            <div key={label}><strong>{value}</strong><span>{label}</span></div>
+          {stats.map(([Icon, value, label]) => (
+            <article className="stats-card" key={label}>
+              <div className="stats-icon"><Icon size={20} aria-hidden="true" /></div>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </article>
           ))}
         </div>
       </section>
@@ -226,20 +256,23 @@ export default function Home() {
         <div className="container footer-inner">
           <strong className="footer-logo">Hub of Mentors</strong>
           <div className="footer-contact">
-            <a href="tel:+919266201211"><Phone size={16} /> +91-9266201211</a>
             <a href="mailto:info@hubofmentors.com"><Mail size={16} /> info@hubofmentors.com</a>
+            <a className="footer-cta" href="#lead-form">
+              <BookOpen size={16} />
+              <span>Book FREE Demo</span>
+              <ArrowRight size={16} />
+            </a>
           </div>
           <p>© 2024 Hub of Mentors. All rights reserved.</p>
         </div>
       </footer>
 
-      <a className="whatsapp-float" href="https://wa.me/919266201211" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-        <MessageCircle size={27} fill="currentColor" />
-        <span>Chat on WhatsApp</span>
+      <a className="book-now-float" href="#lead-form" aria-label="Book a free demo class">
+        <span>Book Now</span>
+        <ArrowRight size={20} />
       </a>
 
       <div className="mobile-bar">
-        <a href="tel:+919266201211"><Phone size={18} /> Call Now</a>
         <a href="#lead-form">Book FREE Demo <ArrowRight size={18} /></a>
       </div>
     </main>

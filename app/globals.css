@@ -16,6 +16,15 @@ h1, h2, h3 { font-weight: 700; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
 .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.announcement-bar { position: sticky; top: 0; z-index: 60; overflow: hidden; background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(16,26,45,.18); }
+.announcement-track { width: max-content; height: 36px; display: flex; animation: announcement-scroll 28s linear infinite; }
+.announcement-group { min-width: 100vw; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-around; gap: 24px; padding: 0 20px; }
+.announcement-group span { white-space: nowrap; font-size: 12px; font-weight: 700; }
+.announcement-group strong { display: inline-block; border-radius: 999px; padding: 3px 8px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; }
+.announcement-track:hover { animation-play-state: paused; }
+@keyframes announcement-scroll {
+  to { transform: translateX(-50%); }
+}
 .site-header { height: 82px; position: relative; z-index: 30; background: #fff; border-bottom: 1px solid #edf1f7; }
 .header-inner { width: min(1120px, calc(100% - 40px)); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; }
@@ -103,23 +112,27 @@ button, input, select { font: inherit; }
 .step-card h3 { margin: 0 0 8px; color: #16243a; font-family: var(--font-heading), sans-serif; font-size: 18px; }
 .step-card p { max-width: 280px; margin: 0; color: #475569; font-size: 14px; line-height: 1.6; }
 .step-arrow { position: absolute; right: -30px; top: 43px; z-index: 1; color: #ffb18e; }
-.stats-strip { background: var(--primary); color: #fff; }
-.stats-grid { min-height: 128px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; }
-.stats-grid div { display: flex; flex-direction: column; align-items: center; border-right: 1px solid rgba(255,255,255,.18); }
-.stats-grid div:last-child { border-right: 0; }
-.stats-grid strong { font-family: var(--font-heading), sans-serif; font-size: 28px; }
-.stats-grid span { margin-top: 3px; color: #dce9fb; font-size: 12.5px; }
+.stats-strip { padding: 30px 0; background: #f3f7fd; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stats-card { min-width: 0; min-height: 150px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 18px; border: 1px solid var(--stat-border); border-radius: 18px; background: var(--stat-bg); box-shadow: 0 10px 24px rgba(30,71,125,.07); }
+.stats-card:nth-child(1) { --stat-accent: #1d4ed8; --stat-tint: #dbeafe; --stat-bg: #f8fbff; --stat-border: #bfdbfe; }
+.stats-card:nth-child(2) { --stat-accent: #ea580c; --stat-tint: #ffedd5; --stat-bg: #fffaf5; --stat-border: #fed7aa; }
+.stats-card:nth-child(3) { --stat-accent: #7c3aed; --stat-tint: #ede9fe; --stat-bg: #fbfaff; --stat-border: #ddd6fe; }
+.stats-card:nth-child(4) { --stat-accent: #15803d; --stat-tint: #dcfce7; --stat-bg: #f7fff9; --stat-border: #bbf7d0; }
+.stats-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--stat-tint); color: var(--stat-accent); }
+.stats-card strong { color: var(--stat-accent); font-family: var(--font-heading), sans-serif; font-size: 27px; line-height: 1; }
+.stats-card span { color: #475569; font-size: 12.5px; font-weight: 700; }
 .testimonials-section { background: #fff; }
 .testimonials-marquee { width: 100%; overflow: hidden; }
-.testimonials-track { width: max-content; display: flex; gap: 14px; animation: testimonials-scroll 32s linear infinite; }
+.testimonials-track { width: max-content; display: flex; gap: 14px; animation: testimonials-scroll 56s linear infinite; }
 .testimonials-track:hover { animation-play-state: paused; }
-.testimonial-card { width: 265px; flex: 0 0 265px; border: 1px solid #edf0f5; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0 8px 24px rgba(30,71,125,.04); }
+.testimonial-card { width: 265px; flex: 0 0 265px; border: 1px solid #16a34a; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0 8px 24px rgba(30,71,125,.04); }
 @keyframes testimonials-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(calc(-50% - 7px)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .testimonials-track { animation: none; }
+  .announcement-track, .testimonials-track { animation: none; }
   .hero-copy, .lead-card, .pain-card, .benefit-card, .step-card, .testimonial-card { animation: none; }
 }
 .stars { display: flex; gap: 2px; color: #ffb800; }
@@ -134,8 +147,9 @@ footer { background: #101a2d; color: #fff; padding: 28px 0; }
 .footer-logo { font-family: var(--font-heading), sans-serif; font-size: 18px; }
 .footer-contact { display: flex; gap: 20px; }
 .footer-contact a { display: flex; align-items: center; gap: 7px; color: #dbe5f3; font-size: 12.5px; }
+.footer-contact .footer-cta { border-radius: 8px; padding: 10px 14px; background: var(--accent); color: #fff; font-weight: 800; }
 .footer-inner p { grid-column: 1 / -1; margin: 12px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); color: #96a5b8; font-size: 11px; }
-.whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; height: 56px; display: flex; align-items: center; gap: 8px; border-radius: 999px; padding: 0 17px; background: #25d366; color: #fff; box-shadow: 0 10px 28px rgba(37,211,102,.28); font-weight: 800; font-size: 13px; }
+.book-now-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; height: 56px; display: flex; align-items: center; gap: 8px; border-radius: 999px; padding: 0 17px; background: var(--accent); color: #fff; box-shadow: 0 10px 28px rgba(255,107,53,.28); font-weight: 800; font-size: 13px; }
 .mobile-bar { display: none; }
 
 @media (max-width: 900px) {
@@ -156,6 +170,9 @@ footer { background: #101a2d; color: #fff; padding: 28px 0; }
   body { padding-bottom: 64px; }
   .container, .hero-grid { width: min(100% - 28px, 1120px); }
   .site-header { height: 68px; }
+  .announcement-group { gap: 18px; padding: 0 14px; }
+  .announcement-group span { font-size: 10px; }
+  .announcement-group strong { font-size: 11px; }
   .header-inner { width: calc(100% - 28px); }
   .brand img { width: 170px; height: 50px; }
   .header-inner nav { display: none; }
@@ -179,17 +196,16 @@ footer { background: #101a2d; color: #fff; padding: 28px 0; }
   .benefit-card, .benefit-card:last-child { width: 100%; max-width: none; min-height: 210px; }
   .steps-grid { grid-template-columns: 1fr; gap: 26px; }
   .step-arrow { display: none; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); padding: 18px 0; row-gap: 18px; }
-  .stats-grid div:nth-child(2) { border-right: 0; }
-  .stats-grid strong { font-size: 22px; }
+  .stats-strip { padding: 20px 0; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stats-card { min-height: 134px; padding: 15px; }
+  .stats-card strong { font-size: 23px; }
   .testimonial-card { width: 250px; flex-basis: 250px; }
   .footer-inner { display: flex; flex-direction: column; align-items: flex-start; }
   .footer-contact { flex-direction: column; gap: 8px; }
   .footer-inner p { width: 100%; }
-  .whatsapp-float { right: 12px; bottom: 76px; width: 52px; height: 52px; justify-content: center; padding: 0; }
-  .whatsapp-float span { display: none; }
-  .mobile-bar { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: 64px; display: grid; grid-template-columns: 40% 60%; background: #fff; border-top: 1px solid #dde3ec; box-shadow: 0 -5px 20px rgba(30,71,125,.08); }
+  .book-now-float { display: none; }
+  .mobile-bar { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: 64px; display: grid; grid-template-columns: 1fr; background: #fff; border-top: 1px solid #dde3ec; box-shadow: 0 -5px 20px rgba(30,71,125,.08); }
   .mobile-bar a { display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 800; }
-  .mobile-bar a:first-child { color: var(--primary); }
-  .mobile-bar a:last-child { margin: 7px 7px 7px 0; border-radius: 8px; background: var(--accent); color: #fff; }
+  .mobile-bar a:last-child { margin: 7px; border-radius: 8px; background: var(--accent); color: #fff; }
 }
