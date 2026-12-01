@@ -69,11 +69,27 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error("Could not submit");
+      if (!response.ok) {
+        const result: unknown = await response.json();
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : `Submission failed (${response.status}).`;
+        throw new Error(message);
+      }
       setSubmitted(true);
       form.reset();
-    } catch {
-      setError("Submission failed. Please try again or WhatsApp us.");
+    } catch (submissionError) {
+      if (submissionError instanceof TypeError) {
+        setError("Unable to reach the server. Please check your connection and try again.");
+      } else if (submissionError instanceof Error) {
+        setError(submissionError.message);
+      } else {
+        setError("Submission failed. Please try again.");
+      }
     } finally {
       setSubmitting(false);
     }
