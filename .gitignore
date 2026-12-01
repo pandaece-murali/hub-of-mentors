@@ -19,6 +19,7 @@
 
 # production
 /build
+/data/leads.json
 
 # misc
 .DS_Store

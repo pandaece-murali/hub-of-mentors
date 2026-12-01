@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Google Sheets lead submissions
+
+The lead form appends rows to the `Sheet1` tab using the Google Sheets API and a server-side service account.
+
+1. Enable the Google Sheets API in Google Cloud and create a service account.
+2. Share the target spreadsheet with the service account email as an editor. The tab must be named `Sheet1`.
+3. Set these environment variables in `.env.local` for local development and in your hosting provider for deployment:
+
+   - `GOOGLE_SHEET_ID` or `GOOGLE_SHEETS_SPREADSHEET_ID`: the ID from the spreadsheet URL.
+   - `GOOGLE_SERVICE_ACCOUNT_EMAIL`: the service account email.
+   - `GOOGLE_PRIVATE_KEY` or `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`: the private key from the service account JSON key. Preserve its newlines, or encode them as `\n`.
+
+Never commit the service-account private key. The app writes a timestamp, student name, parent name, mobile, grade, city, and course to columns A–G.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
